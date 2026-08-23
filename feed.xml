@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Giggbox技术手记</title>
+    <link>http://localhost:3301</link>
+    <description>一个基于 Node.js + Vue 3 与 Material Design 3 的个人技术博客</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 23 Aug 2026 12:17:10 GMT</lastBuildDate>
+    <generator>md3-blog (Node.js + Vue 3)</generator>
+    <item>
+      <title>欢迎使用 md3-blog：这套博客系统是如何工作的</title>
+      <link>http://localhost:3301/posts/hello-md3-blog.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/hello-md3-blog.html</guid>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
+      <description>这套系统的技术选型、目录结构与「Markdown 持久化 + 静态化发布」的完整工作流说明，也是你看到的第一篇文章。</description>
+      <content:encoded><![CDATA[<p>欢迎使用！这是一篇内置的说明文章，介绍这套博客系统的运作方式。你可以随时在后台编辑或删除它。</p>
+<h2>核心理念</h2>
+<ul>
+<li><strong>Markdown 即数据库</strong>：每篇文章就是 <code>content/posts/</code> 下的一个 <code>.md</code> 文件，元信息（标题、日期、标签、摘要、置顶、草稿）写在文件头部的 frontmatter 里。备份博客 = 复制一个目录。</li>
+<li><strong>本地写作，静态发布</strong>：后台在本机运行，写作时实时预览；点「生成站点」后输出纯静态 HTML 到 <code>site/</code>，整个目录可以扔到 Nginx、GitHub Pages 或任何对象存储上。</li>
+<li><strong>Material Design 3</strong>：前后台共享同一套 MD3 设计令牌（颜色、字阶、圆角、高度），支持深浅色主题与移动端响应式。</li>
+</ul>
+<h2>工作流</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> dev</span><span style="color:#6A737D">       # 启动后台（写作环境）</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> generate</span><span style="color:#6A737D">  # 生成静态站点到 site/</span></span>
+<span class="line"><span style="color:#B392F0">npm</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> preview</span><span style="color:#6A737D">   # 本地预览生成结果（http://localhost:3301）</span></span>
+<span class="line"></span></code></pre>
+<h2>文章里可以写代码</h2>
+<p>例如一段 Vue 3 组合式 API：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">script</span><span style="color:#B392F0"> setup</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { ref } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'vue'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> count</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> ref</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">button</span><span style="color:#B392F0"> @click</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"count++"</span><span style="color:#E1E4E8">>点了 {{ count }} 次&#x3C;/</span><span style="color:#85E89D">button</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<p>也可以写 Node.js：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { readFile } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'node:fs/promises'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 读取本篇文章的源文件</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> raw</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> readFile</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'content/posts/hello-md3-blog.md'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'utf8'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(raw.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span></code></pre>
+<p>支持表格、引用块、任务列表等常用语法：</p>
+<table>
+<thead>
+<tr>
+<th>语法</th>
+<th>渲染效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**粗体**</code></td>
+<td><strong>粗体</strong></td>
+</tr>
+<tr>
+<td><code>`行内代码`</code></td>
+<td><code>行内代码</code></td>
+</tr>
+<tr>
+<td><code>[链接](/)</code></td>
+<td><a href="/">链接</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>引用块：好的工具应该让你忘记工具本身，专心写作。</p>
+</blockquote>
+<ul>
+<li>[x] 支持 Markdown 持久化</li>
+<li>[x] 支持静态化发布</li>
+<li>[ ] 想到一个好选题</li>
+</ul>
+<p>祝写作愉快！</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>爆款产品制作</title>
+      <link>http://localhost:3301/posts/b.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/b.html</guid>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<h1>自媒体每日数据收集与内容高效制作全流程指南 (Daily Media Data &amp; Production Plan)</h1>
+<blockquote>
+<p><strong>定位</strong>：面向财经、科技、知识干货类自媒体创作者的数据驱动型内容生产 SOP，涵盖<strong>数据收集清单、爆款选题模型、AI 协同创作流与每日排程</strong>。</p>
+</blockquote>
+<hr>
+<h2>目录</h2>
+<ol>
+<li><a href="#1-%E8%87%AA%E5%AA%92%E4%BD%93%E5%85%A8%E6%B5%81%E7%A8%8B%E8%BF%90%E8%BD%AC%E6%9E%B6%E6%9E%84">自媒体全流程运转架构</a></li>
+<li><a href="#2-%E6%AF%8F%E6%97%A5%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86%E6%B8%85%E5%8D%95-4%E5%A4%A7%E7%BB%B4%E5%BA%A6">每日数据收集清单 (4大维度)</a></li>
+<li><a href="#3-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%88%B0%E7%88%86%E6%AC%BE%E7%9A%84%E9%80%89%E9%A2%98%E4%B8%8E%E5%88%B6%E4%BD%9C-sop">从数据到爆款的选题与制作 SOP</a></li>
+<li><a href="#4-%E7%88%86%E6%AC%BE%E6%A0%87%E9%A2%98%E6%96%87%E6%A1%88%E4%B8%8E%E8%A7%86%E8%A7%89%E5%8C%85%E8%A3%85%E6%96%B9%E6%B3%95%E8%AE%BA">爆款标题、文案与视觉包装方法论</a></li>
+<li><a href="#5-ai-%E4%B8%8E%E6%95%B0%E5%AD%97%E5%8C%96%E6%8F%90%E6%95%88%E5%B7%A5%E5%85%B7%E7%9F%A9%E9%98%B5">AI 与数字化提效工具矩阵</a></li>
+<li><a href="#6-%E8%87%AA%E5%AA%92%E4%BD%93%E6%AF%8F%E6%97%A5%E4%BD%9C%E6%88%98%E6%97%A5%E7%A8%8B%E8%A1%A8-daily-routine">自媒体每日作战日程表 (Daily Routine)</a></li>
+<li><a href="#7-%E6%95%B0%E6%8D%AE%E5%A4%8D%E7%9B%98%E4%B8%8E%E9%95%BF%E6%95%88%E5%A2%9E%E9%95%BF%E6%9C%BA%E5%88%B6">数据复盘与长效增长机制</a></li>
+</ol>
+<hr>
+<h2>1. 自媒体全流程运转架构</h2>
+<p>高产出且持续增长的自媒体不是依靠“灵感”，而是依靠<strong>标准化的工业级生产管线（Data-Driven Production Pipeline）</strong>：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>flowchart TB</span></span>
+<span class="line"><span>    subgraph Capture ["1. 数据采集与监测 (Daily Ingestion)"]</span></span>
+<span class="line"><span>        C1["全网跨平台热点监控"]</span></span>
+<span class="line"><span>        C2["垂直领域突发资讯与公告"]</span></span>
+<span class="line"><span>        C3["对标账号爆款监测"]</span></span>
+<span class="line"><span>        C4["自有账号后台互动与留存数据"]</span></span>
+<span class="line"><span>    end</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    subgraph Filter ["2. 选题漏斗与视角切入 (Topic Funnel)"]</span></span>
+<span class="line"><span>        F1["热点筛选 (传播广度)"]</span></span>
+<span class="line"><span>        F2["受众痛点匹配 (共鸣深度)"]</span></span>
+<span class="line"><span>        F3["差异化认知差 (独家视角)"]</span></span>
+<span class="line"><span>    end</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    subgraph Production ["3. 内容工程化制作 (Content Production)"]</span></span>
+<span class="line"><span>        P1["AI 辅助提炼骨架与大纲"]</span></span>
+<span class="line"><span>        P2["文案/脚本黄金结构打磨 (SCQA)"]</span></span>
+<span class="line"><span>        P3["高点击率标题与视觉排版/剪辑"]</span></span>
+<span class="line"><span>    end</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    subgraph Distribution ["4. 多平台精准分发 (Distribution)"]</span></span>
+<span class="line"><span>        D1["公众号 / 头条 (深度长图文)"]</span></span>
+<span class="line"><span>        D2["小红书 (精美卡片/痛点清单)"]</span></span>
+<span class="line"><span>        D3["抖音 / 视频号 / B站 (短视频/中视频)"]</span></span>
+<span class="line"><span>        D4["雪球 / 知乎 / 微博 (观点与讨论)"]</span></span>
+<span class="line"><span>    end</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    subgraph Review ["5. 数据复盘与选题沉淀 (Data Review)"]</span></span>
+<span class="line"><span>        R1["完播率 / 打开率 / 互动率归因"]</span></span>
+<span class="line"><span>        R2["评论区高频问题沉淀为新选题"]</span></span>
+<span class="line"><span>    end</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    Capture --> Filter</span></span>
+<span class="line"><span>    Filter --> Production</span></span>
+<span class="line"><span>    Production --> Distribution</span></span>
+<span class="line"><span>    Distribution --> Review</span></span>
+<span class="line"><span>    Review -.->|正向反馈循环| Filter</span></span>
+<span class="line"><span></span></span></code></pre>
+<hr>
+<h2>2. 每日数据收集清单 (4大维度)</h2>
+<p>每天早间或盘后固定时间段，系统性采集以下四类数据源：</p>
+<h3>2.1 全网与平台宏观热点数据 (解决“流量在哪”的问题)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">数据类别</th>
+<th style="text-align:left">具体收集字段 / 平台</th>
+<th style="text-align:left">采集工具 / 入口</th>
+<th style="text-align:left">分析用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>全网综合热榜</strong></td>
+<td style="text-align:left">微博热搜前30、知乎热榜、今日头条热点榜、百度热搜</td>
+<td style="text-align:left">今日热榜 (Tophub)、热搜词云</td>
+<td style="text-align:left">捕捉大众当日关注度最高的社会与经济母题</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>短视频/图文热度</strong></td>
+<td style="text-align:left">抖音热点宝 (上升热点)、小红书官方热搜词/飙升词</td>
+<td style="text-align:left">蝉妈妈、新红、灰豚数据</td>
+<td style="text-align:left">发现适合短视频化、视觉化包装的快热话题</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>关键词趋势指数</strong></td>
+<td style="text-align:left">微信指数、百度指数、巨量算数趋势线</td>
+<td style="text-align:left">微信搜一搜、百度指数后台</td>
+<td style="text-align:left">验证某个词是“短期炒作”还是“持续长尾搜索”</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 垂直行业与专业资讯数据 (解决“信息差与专业度”的问题)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">数据类别</th>
+<th style="text-align:left">具体收集字段 / 平台</th>
+<th style="text-align:left">采集工具 / 入口</th>
+<th style="text-align:left">分析用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>财经与市场快讯</strong></td>
+<td style="text-align:left">财联社电报、华尔街见闻 7×24 快讯、同花顺热股榜</td>
+<td style="text-align:left">财联社 APP、选股宝、东方财富</td>
+<td style="text-align:left">捕捉当日资本市场最大异动、突发利好/利空</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>宏观政策与产业报告</strong></td>
+<td style="text-align:left">央行/发改委政策文件、工信部行业通报、券商深度研报</td>
+<td style="text-align:left">慧博投研、行业信息网、官方发布</td>
+<td style="text-align:left">提炼宏观大势走向，做深度解读与认知降维</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>海外与前沿动态</strong></td>
+<td style="text-align:left">Bloomberg/Reuters 核心头条、GitHub Trending、ArXiv</td>
+<td style="text-align:left">RSSHub、X (Twitter)、Hacker News</td>
+<td style="text-align:left">抓取海外映射与科技前沿，形成国内时间差优势</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 对标账号与竞品追踪数据 (解决“爆款规律复制”的问题)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">数据类别</th>
+<th style="text-align:left">具体收集字段</th>
+<th style="text-align:left">收集方法</th>
+<th style="text-align:left">分析用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>同赛道头部发布监测</strong></td>
+<td style="text-align:left">竞品过去 24 小时发布的主题、形式（视频/图文/动图）</td>
+<td style="text-align:left">建立 10~20 个标杆账号专属监控分组</td>
+<td style="text-align:left">观察同业都在追什么热点，寻找被忽视的切入角</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>爆款率异动监测</strong></td>
+<td style="text-align:left">互动量（点赞/转发/评论）达到平时均值 3 倍以上的单篇内容</td>
+<td style="text-align:left">新榜、飞瓜、灰豚榜单</td>
+<td style="text-align:left">逆向拆解其“标题 Hook 点”、“前 3 秒话术”与“情绪触发机制”</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>竞品评论区争议点</strong></td>
+<td style="text-align:left">评论区点赞最高的前 5 条评论、反对意见、未解疑问</td>
+<td style="text-align:left">人工浏览 / Python 评论爬取</td>
+<td style="text-align:left">用户的困惑与争论点，直接就是下一个爆款选题</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 自身账号后效与受众画像数据 (解决“留存与转化”的问题)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">数据类别</th>
+<th style="text-align:left">核心监控指标</th>
+<th style="text-align:left">达标健康参考值</th>
+<th style="text-align:left">优化动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>打开率 / 完播率</strong></td>
+<td style="text-align:left">公众号图文阅读率（&gt;8%~12%）、短视频 5 秒完播率（&gt;35%~45%）</td>
+<td style="text-align:left">低于阈值说明标题不够吸引人或开头废话太多</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>互动率 (赞粉比/收藏比)</strong></td>
+<td style="text-align:left">收藏转发率（干货类应 &gt; 点赞数的 50%）</td>
+<td style="text-align:left">收藏高说明实用价值大，转发高说明帮用户完成了社交表达</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>粉丝画像分布</strong></td>
+<td style="text-align:left">年龄段、地域、活跃时间峰值 (如 12:30 或 21:00)</td>
+<td style="text-align:left">根据受众最高活跃时段精准设定推送发布定时器</td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. 从数据到爆款的选题与制作 SOP</h2>
+<p>收集到海量数据后，如何转化为一篇高吸引力内容？遵循以下 4 步流程：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>graph TD</span></span>
+<span class="line"><span>    A[收集到的 10+ 候选热点] --> B{"步骤 1: 选题漏斗过滤 (3 要素筛选)"}</span></span>
+<span class="line"><span>    B -->|通过筛选| C["步骤 2: 确立内容主骨架 (SCQA 结构)"]</span></span>
+<span class="line"><span>    C --> D["步骤 3: AI 辅助素材扩充与润色"]</span></span>
+<span class="line"><span>    D --> E["步骤 4: 打造高点击率包装 (标题+首图)"]</span></span>
+<span class="line"><span>    E --> F[发布与分发]</span></span>
+<span class="line"><span></span></span></code></pre>
+<h3>步骤 1：选题三要素漏斗过滤</h3>
+<p>只有同时满足以下 3 个条件的选题才值得做：</p>
+<ol>
+<li><strong>自带流量（热度）</strong>：在热搜榜或多个行业群内被高频讨论。</li>
+<li><strong>切中痛点（利益/情绪）</strong>：与普通人的“钱包、饭碗、认知焦虑、生活效率”直接相关。</li>
+<li><strong>具有认知差（观点）</strong>：你能提供不同于主流媒体通稿的<strong>独特增量信息</strong>或<strong>底层逻辑拆解</strong>。</li>
+</ol>
+<h3>步骤 2：内容结构设计——经典 SCQA 模型</h3>
+<p>无论是 1 分钟短视频脚本还是 2000 字深度图文，均适用 SCQA 结构：</p>
+<ul>
+<li><strong>S (Situation 情境)</strong>：描述受众熟知的事实或背景（引发共鸣）。
+<em>例：“最近大家都在关注某行业龙头股价突然闪崩…”</em></li>
+<li><strong>C (Complication 冲突)</strong>：提出意外事件或核心痛点（制造悬念与张力）。
+<em>例：“然而财报表面营收还增长了 20%，为什么大资金却在疯狂出逃？”</em></li>
+<li><strong>Q (Question 疑问)</strong>：引出受众最想知道的灵魂提问。
+<em>例：“背后到底藏着什么不为人知的隐患？散户现在该走还是该抄底？”</em></li>
+<li><strong>A (Answer 解答)</strong>：给出你的专业拆解（1、2、3 点清晰逻辑，结合数据与图表）。</li>
+</ul>
+<hr>
+<h2>4. 爆款标题、文案与视觉包装方法论</h2>
+<h3>4.1 高点击率标题“黄金公式”</h3>
+<p>自媒体行业常说：“标题决定打开率，内容决定转评赞”。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">标题公式类型</th>
+<th style="text-align:left">公式结构</th>
+<th style="text-align:left">示例参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 数字量化 + 收益诱惑</strong></td>
+<td style="text-align:left">具体数字 + 成果/周期 + 极简方法</td>
+<td style="text-align:left">《用 3 个 Python 指标，我把选股胜率从 42% 提升到 68%》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 认知反差 + 悬念揭秘</strong></td>
+<td style="text-align:left">普遍认知 + “竟然/其实” + 颠覆性事实</td>
+<td style="text-align:left">《年年盈利 50 亿却突然暴雷？拆解财报才发现这个致命漏洞》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 焦虑唤醒 + 避坑指南</strong></td>
+<td style="text-align:left">目标人群 + 常见误区 + 损失规避</td>
+<td style="text-align:left">《普通人做量化最容易踩的 4 个深坑，90% 的人都亏在第 2 个》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. 独家视角 + 权威背书</strong></td>
+<td style="text-align:left">业内人身份/机构视角 + 深度内幕拆解</td>
+<td style="text-align:left">《华尔街顶级做市商都在用的订单流技术，普通投资者怎么看？》</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 视觉排版与短视频前 3 秒黄金法则</h3>
+<ul>
+<li><strong>图文封面与排版</strong>：
+<ul>
+<li><strong>首图/封面</strong>：大字号标题（字数控制在 12 字内）、主次分明、高对比度背景色（黑金/蓝白/红白），手机小屏缩略图也能看清。</li>
+<li><strong>排版节奏</strong>：每段不超过 3 行，多用加粗、高亮标出核心金句，每 300~500 字配一张结构图、信息图表（避免纯文字审美疲劳）。</li>
+</ul>
+</li>
+<li><strong>短视频前 3 秒 Hook</strong>：
+<ul>
+<li>严禁前戏（不要说“大家好我是xxx，今天我们来聊聊…”）。</li>
+<li>直接抛出最具冲击力的一句话：“如果你还在用传统 MACD 炒股，赶紧停下来！”</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>5. AI 与数字化提效工具矩阵</h2>
+<p>通过引入 AI 工具链，可将原本需要 4 小时的制作周期缩短至 45 分钟：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">生产环节</th>
+<th style="text-align:left">推荐工具 / 库</th>
+<th style="text-align:left">具体提效应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>热点监控与抓取</strong></td>
+<td style="text-align:left"><strong><code>RSSHub</code></strong> + <strong><code>Tophub (今日热榜)</code></strong> / Python 脚本</td>
+<td style="text-align:left">自动化汇聚 50+ 平台每日热榜至一个仪表盘</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>资讯提炼与大纲生成</strong></td>
+<td style="text-align:left"><strong><code>Gemini / Claude / ChatGPT</code></strong></td>
+<td style="text-align:left">输入万字财报/长篇研报，30 秒提取“核心数据、3大看点、潜在风险”</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>标题头脑风暴</strong></td>
+<td style="text-align:left"><strong><code>LLM 提示词工程 (Prompt)</code></strong></td>
+<td style="text-align:left">一键根据正文生成 10 个不同风格（悬念/数字/反差）的候选标题</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>精美数据图表可视化</strong></td>
+<td style="text-align:left"><strong><code>Flourish</code></strong> / <strong><code>Datawrapper</code></strong> / <strong><code>Plotly</code></strong></td>
+<td style="text-align:left">制作动态赛马图、交互式估值分位图、专业折线图</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>短视频自动剪辑与字幕</strong></td>
+<td style="text-align:left"><strong><code>剪映 Pro</code></strong> / <strong><code>CapCut</code></strong></td>
+<td style="text-align:left">智能去除停顿气口、一键生成双语字幕、匹配相关转场 B-Roll 画面</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自动化发布与排版</strong></td>
+<td style="text-align:left"><strong><code>壹伴</code></strong> / <strong><code>新媒体管家</code></strong> / <strong><code>OpenWrite</code></strong></td>
+<td style="text-align:left">一键多平台分发（知乎/头条/公众号/百家号格式自适应）</td>
+</tr>
+</tbody>
+</table>
+<h3>实用 AI 辅助 Prompt 模板（可直接复用）：</h3>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>【角色】：你是一名拥有 10 年经验的财经/科技自媒体主编，擅长将复杂的专业知识降维成通俗易懂的爆款爆款内容。</span></span>
+<span class="line"><span>【输入】：以下是今天的核心新闻/研报内容：[粘贴原始素材]</span></span>
+<span class="line"><span>【任务】：</span></span>
+<span class="line"><span>1. 提炼出核心事实与 3 个最具争议/讨论价值的要点。</span></span>
+<span class="line"><span>2. 按照 SCQA 结构输出一份 600 字的短视频口播脚本（包含画面提示与前 3 秒黄金 Hook）。</span></span>
+<span class="line"><span>3. 生成 5 个符合自媒体传播规律的高点击率候选标题（分别包含：数字型、反差型、揭秘型、避坑型）。</span></span>
+<span class="line"><span></span></span></code></pre>
+<hr>
+<h2>6. 自媒体每日作战日程表 (Daily Routine)</h2>
+<p>建议将自媒体生产流程拆分为<strong>固定的流水线时间块</strong>，避免拖延：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">时间窗口</th>
+<th style="text-align:left">阶段动作</th>
+<th style="text-align:left">具体执行任务</th>
+<th style="text-align:left">输出物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>08:00 - 08:45</strong></td>
+<td style="text-align:left"><strong>晨间数据巡检</strong></td>
+<td style="text-align:left">1. 扫描微博/知乎/抖音热搜 + 财联社/36氪快讯。<br>2. 查看昨夜关注标的与海外市场异动。</td>
+<td style="text-align:left">《今日候选选题清单 (3~5条)》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>08:45 - 09:15</strong></td>
+<td style="text-align:left"><strong>定选题与立意</strong></td>
+<td style="text-align:left">1. 用“选题三要素漏斗”敲定 1 个主选题 + 1 个备选选题。<br>2. 确立文章/视频的核心观点与结论（立意）。</td>
+<td style="text-align:left">《选题核心主旨与受众痛点定位》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>09:30 - 11:30</strong></td>
+<td style="text-align:left"><strong>AI 协同内容创作</strong></td>
+<td style="text-align:left">1. 利用 AI 提炼原始素材、生成大纲与初稿。<br>2. 人工重写关键案例、加入个人独家观点与数据测算。<br>3. 润色行文节奏，消除机器味。</td>
+<td style="text-align:left">《内容终稿文本 / 视频分镜脚本》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>13:30 - 15:30</strong></td>
+<td style="text-align:left"><strong>视觉与视听包装</strong></td>
+<td style="text-align:left">1. <strong>图文方向</strong>：使用 Canva / Figma 制作首图封面，在编辑器内排版插入图表。<br>2. <strong>视频方向</strong>：录制口播音频/视频，使用剪映快速成片、加字幕和音效。</td>
+<td style="text-align:left">《待发布的成片 / 排版就绪图文》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>17:00 - 19:30</strong></td>
+<td style="text-align:left"><strong>黄金时段分发</strong></td>
+<td style="text-align:left">1. <strong>17:30~18:30</strong>：小红书、今日头条、知乎发布。<br>2. <strong>18:30~20:00</strong>：微信公众号、视频号、抖音、B站定时推送。</td>
+<td style="text-align:left">全网矩阵内容上架</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>20:30 - 22:00</strong></td>
+<td style="text-align:left"><strong>互动与初期干预</strong></td>
+<td style="text-align:left">1. 积极回复前 20 条优质评论，置顶引导性互动话题。<br>2. 观察前 1 小时阅读/播放曲线，若表现远低于预期，测试修改标题/封面。</td>
+<td style="text-align:left">互动数据与初始冷启动权重</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. 数据复盘与长效增长机制</h2>
+<p>每天发布不是终点，<strong>持续的复盘才能形成正向飞轮</strong>。</p>
+<h3>7.1 每日/每周复盘检查表</h3>
+<ul>
+<li>[ ] <strong>流量归因</strong>：这篇内容之所以火（或扑街），是因为<strong>选题热度没踩中</strong>、<strong>标题封面没做好</strong>，还是<strong>内容中途劝退导致完播率低</strong>？</li>
+<li>[ ] <strong>转化归因</strong>：带来了多少新增关注？用户主要在文章的哪个位置点击关注或评论？</li>
+<li>[ ] <strong>资产沉淀</strong>：
+<ul>
+<li>把被验证成功的<strong>标题模板</strong>收录进《爆款标题库》。</li>
+<li>把评论区点赞最高的<strong>读者疑问</strong>收录进《下周选题池》。</li>
+<li>把用过的高清<strong>图表模板与代码</strong>沉淀进《素材资产库》。</li>
+</ul>
+</li>
+</ul>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>再测试一个</title>
+      <link>http://localhost:3301/posts/test.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/test.html</guid>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+      <description></description>
+      <content:encoded><![CDATA[<p>test</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Material Design 3 设计令牌落地笔记</title>
+      <link>http://localhost:3301/posts/md3-design-tokens-in-practice.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/md3-design-tokens-in-practice.html</guid>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <description>动态取色、色调映射与状态层听起来玄乎，其实几十个 CSS 变量就能在纯前端项目里落地——以本博客的样式系统为例。</description>
+      <content:encoded><![CDATA[<p>MD3 的核心不是某几个组件长什么样，而是一套完整的<strong>设计令牌（Design Tokens）体系</strong>。本站样式系统全部由令牌驱动，这里记录落地思路。</p>
+<h2>令牌分层</h2>
+<p>MD3 把颜色分为十几个语义角色，而不是「蓝 #1a73e8」这样的原子值：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">:root</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-primary</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#6750a4</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-on-primary</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#ffffff</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-primary-container</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#eaddff</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-surface-container-low</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#f7f2fa</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-outline-variant</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#cac4d0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">html</span><span style="color:#B392F0">.md-dark</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6A737D">  /* 同名令牌换一组值，即完成深色主题 */</span></span>
+<span class="line"><span style="color:#FFAB70">  --md-primary</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#d0bcff</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>组件永远引用语义令牌，禁止写死颜色。于是「换主题色」= 改一个文件，全站生效。</p>
+<h2>状态层（State Layer）</h2>
+<p>MD3 交互反馈的关键：hover/press 不是加深背景色，而是在内容上方叠一层<strong>当前颜色的半透明遮罩</strong>：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">.icon-btn::before</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  position</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">absolute</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  inset</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  background</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">currentColor</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;            </span><span style="color:#6A737D">/* 默认隐藏 */</span></span>
+<span class="line"><span style="color:#79B8FF">  transition</span><span style="color:#E1E4E8">: opacity </span><span style="color:#79B8FF">.15</span><span style="color:#F97583">s</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#B392F0">.icon-btn:hover::before</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">.08</span><span style="color:#E1E4E8">; }  </span><span style="color:#6A737D">/* hover 8% */</span></span>
+<span class="line"><span style="color:#B392F0">.icon-btn:active::before</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">.12</span><span style="color:#E1E4E8">; } </span><span style="color:#6A737D">/* 按下 12% */</span></span>
+<span class="line"></span></code></pre>
+<p>现代 CSS 的 <code>color-mix()</code> 让这件事不再需要预计算 rgba：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">.chip:hover</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  background</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">color-mix</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">in</span><span style="color:#79B8FF"> srgb</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">var</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">--md-on-surface-variant</span><span style="color:#E1E4E8">) </span><span style="color:#79B8FF">8</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">transparent</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<h2>排字与形状</h2>
+<ul>
+<li><strong>字阶</strong>：Display / Headline / Title / Body / Label 五档，每档再有尺寸变体，正文用 Body Large（16px/24px）；</li>
+<li><strong>圆角</strong>：Chip 8dp、卡片 12dp、FAB 16dp、搜索框全圆角；</li>
+<li><strong>高度</strong>：Elevation 1~3 配对阴影，滚动时顶栏从 <code>surface</code> 切换到 <code>surface-container</code> + 阴影。</li>
+</ul>
+<blockquote>
+<p>一句话总结：令牌先行，组件只是令牌的组合方式。</p>
+</blockquote>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>用 Node.js Stream 流式处理大文件</title>
+      <link>http://localhost:3301/posts/nodejs-stream-large-files.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/nodejs-stream-large-files.html</guid>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 GMT</pubDate>
+      <description>如何在内存里处理几个 G 的日志文件而不爆内存？从 Readable、Writable、Transform 讲起，实现一个流式 CSV 解析器。</description>
+      <content:encoded><![CDATA[<p><code>readFile</code> 把整个文件读进内存，遇到几 GB 的日志必然 OOM。流式处理的核心是「分而治之」：数据像水流过管道，任意时刻内存里只有一小段。</p>
+<h2>三种流</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>职责</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Readable</td>
+<td>产出数据</td>
+<td>文件读取、HTTP 请求体</td>
+</tr>
+<tr>
+<td>Transform</td>
+<td>边读边转换</td>
+<td>解析、压缩、加密</td>
+</tr>
+<tr>
+<td>Writable</td>
+<td>消费数据</td>
+<td>写文件、响应</td>
+</tr>
+</tbody>
+</table>
+<h2>一个实用的 Transform</h2>
+<p>逐行解析 CSV，比 <code>readline</code> 更适合自定义场景：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { createReadStream, createWriteStream } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'node:fs'</span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { Transform } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'node:stream'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/**</span></span>
+<span class="line"><span style="color:#6A737D"> * 把字节流切成行，逐行回调。</span></span>
+<span class="line"><span style="color:#6A737D"> * </span><span style="color:#F97583">@param</span><span style="color:#B392F0"> {(line: string) => void}</span><span style="color:#E1E4E8"> onLine</span><span style="color:#6A737D"> 行回调</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> makeLineTransform</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">onLine</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">  let</span><span style="color:#E1E4E8"> buffer </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> ''</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Transform</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#B392F0">    transform</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">chunk</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">_encoding</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">callback</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#E1E4E8">      buffer </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> chunk.</span><span style="color:#B392F0">toString</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#F97583">      const</span><span style="color:#79B8FF"> lines</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> buffer.</span><span style="color:#B392F0">split</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">      buffer </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> lines.</span><span style="color:#B392F0">pop</span><span style="color:#E1E4E8">() </span><span style="color:#6A737D">// 末行可能不完整，留到下一块</span></span>
+<span class="line"><span style="color:#F97583">      for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> line</span><span style="color:#F97583"> of</span><span style="color:#E1E4E8"> lines) </span><span style="color:#B392F0">onLine</span><span style="color:#E1E4E8">(line)</span></span>
+<span class="line"><span style="color:#B392F0">      callback</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#B392F0">    flush</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">callback</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">      if</span><span style="color:#E1E4E8"> (buffer) </span><span style="color:#B392F0">onLine</span><span style="color:#E1E4E8">(buffer)</span></span>
+<span class="line"><span style="color:#B392F0">      callback</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">  })</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">createReadStream</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'huge.log'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">  .</span><span style="color:#B392F0">pipe</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">makeLineTransform</span><span style="color:#E1E4E8">((</span><span style="color:#FFAB70">line</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> (line.</span><span style="color:#B392F0">includes</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'ERROR'</span><span style="color:#E1E4E8">)) console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(line)</span></span>
+<span class="line"><span style="color:#E1E4E8">  }))</span></span>
+<span class="line"><span style="color:#E1E4E8">  .</span><span style="color:#B392F0">pipe</span><span style="color:#E1E4E8">(</span><span style="color:#B392F0">createWriteStream</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'/dev/null'</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"><span style="color:#E1E4E8">  .</span><span style="color:#B392F0">on</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'finish'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> console.</span><span style="color:#B392F0">log</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'done'</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span></code></pre>
+<h2>背压（Backpressure）</h2>
+<p>下游消费不过来时，<code>pipe</code> 会自动暂停上游读取——这是流相对手写分块读取最大的红利。但用 <code>write()</code> 手动写入时必须检查返回值：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#F97583">if</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">!</span><span style="color:#E1E4E8">writable.</span><span style="color:#B392F0">write</span><span style="color:#E1E4E8">(chunk)) {</span></span>
+<span class="line"><span style="color:#F97583">  await</span><span style="color:#B392F0"> once</span><span style="color:#E1E4E8">(writable, </span><span style="color:#9ECBFF">'drain'</span><span style="color:#E1E4E8">) </span><span style="color:#6A737D">// 等缓冲区排空再继续</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
+<p>记住一句话：<strong>能流式处理的数据，就不要一次性读入内存。</strong></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Vue 3.5 响应式系统新特性解析</title>
+      <link>http://localhost:3301/posts/vue35-reactivity-deep-dive.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/vue35-reactivity-deep-dive.html</guid>
+      <pubDate>Sun, 05 Jul 2026 00:00:00 GMT</pubDate>
+      <description>响应式属性解构正式稳定、useTemplateRef 与版本计数带来的内存优化——结合源码思路聊聊这些变化意味着什么。</description>
+      <content:encoded><![CDATA[<p>Vue 3.5 的响应式系统做了一次「减法」：API 更自然，内存占用更低。</p>
+<h2>响应式 Props 解构（正式稳定）</h2>
+<p>3.5 之前解构会断开响应性，现在编译器自动处理：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">script</span><span style="color:#B392F0"> setup</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">count</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">label</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> '计数'</span><span style="color:#E1E4E8"> } </span><span style="color:#F97583">=</span><span style="color:#B392F0"> defineProps</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#6A737D">// 编译后等价于 toRefs + 默认值合并，模板使用处自动 .value</span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">p</span><span style="color:#E1E4E8">>{{ label }}：{{ count }}&#x3C;/</span><span style="color:#85E89D">p</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<h2>useTemplateRef</h2>
+<p>模板引用不再需要「变量名与 ref 字符串一致」的心智负担：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">script</span><span style="color:#B392F0"> setup</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { useTemplateRef } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'vue'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> inputRef</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> useTemplateRef</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'search-input'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> focus</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#E1E4E8">  inputRef.value?.</span><span style="color:#B392F0">focus</span><span style="color:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">script</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">input</span><span style="color:#B392F0"> ref</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"search-input"</span><span style="color:#B392F0"> @focusin</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"focus"</span><span style="color:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">template</span><span style="color:#E1E4E8">></span></span>
+<span class="line"></span></code></pre>
+<h2>版本计数（Version Counting）</h2>
+<p>响应式依赖追踪从「双向链表 + 清理」改为<strong>版本号递增</strong>：</p>
+<ul>
+<li>计算属性失效时只递增版本号，不立刻断开依赖图；</li>
+<li>重新执行时按版本号 diff 决定是否复用旧依赖；</li>
+</ul>
+<p>收益是：频繁失效/重建的大依赖场景（如深度 watch 大对象）内存与 CPU 开销显著下降。</p>
+<blockquote>
+<p>对业务代码而言这些大多是「免费」的升级——这正是框架层优化的价值。</p>
+</blockquote>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>深入理解 HTTP 缓存：强缓存与协商缓存实战</title>
+      <link>http://localhost:3301/posts/http-caching-explained.html</link>
+      <guid isPermaLink="true">http://localhost:3301/posts/http-caching-explained.html</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Cache-Control、ETag、Last-Modified 到底怎么配合？用 DevTools 抓包案例讲清两类缓存的判断链路与常见踩坑。</description>
+      <content:encoded><![CDATA[<p>浏览器缓存决策可以画成一棵二叉树：先问「强缓存是否命中」，未命中再问「协商缓存是否命中」。</p>
+<h2>强缓存</h2>
+<p><code>Cache-Control</code> 是绝对主角：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>Cache-Control: max-age=31536000, immutable</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>命中强缓存时<strong>不发请求</strong>（DevTools 显示 <code>200 (from disk cache)</code>），<code>Expires</code> 只是 HTTP/1.0 的遗产。</p>
+<h2>协商缓存</h2>
+<p>强缓存过期后，浏览器带凭证发起条件请求：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>If-None-Match: "abc123"</span></span>
+<span class="line"><span>If-Modified-Since: Sat, 15 Aug 2026 08:00:00 GMT</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>服务端未变化则返回 <code>304 Not Modified</code>，Body 为空，只更新缓存元信息。</p>
+<table>
+<thead>
+<tr>
+<th>头部</th>
+<th>优先级</th>
+<th>精度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ETag / If-None-Match</td>
+<td>高</td>
+<td>内容哈希，秒级内修改也能感知</td>
+</tr>
+<tr>
+<td>Last-Modified / If-Modified-Since</td>
+<td>低</td>
+<td>秒级精度，且无法区分内容回滚</td>
+</tr>
+</tbody>
+</table>
+<h2>本站的最佳实践</h2>
+<p>静态资源带内容哈希文件名（<code>app-a1b2c3.js</code>）→ <code>max-age=31536000, immutable</code>；
+HTML 文档 → <code>no-cache</code>（每次协商），保证发版即时生效。</p>
+<blockquote>
+<p>常见踩坑：给 HTML 也配了 <code>max-age=3600</code>，结果发版后用户一小时都看不到新文章。</p>
+</blockquote>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
