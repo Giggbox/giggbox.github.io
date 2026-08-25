@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>教程 on Giggbox personal website</title>
+        <link>https://giggbox.github.io/categories/%E6%95%99%E7%A8%8B/</link>
+        <description>Recent content in 教程 on Giggbox personal website</description>
+        <generator>Hugo</generator>
+        <language>zh-CN</language>
+        <lastBuildDate>Tue, 25 Aug 2026 21:25:43 +0800</lastBuildDate>
+        <atom:link href="https://giggbox.github.io/categories/%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
+        <item>
+            <title>Hello World</title>
+            <link>https://giggbox.github.io/posts/hello-world/</link>
+            <pubDate>Tue, 25 Aug 2026 21:25:43 +0800</pubDate>
+            <guid>https://giggbox.github.io/posts/hello-world/</guid>
+            <description>&lt;p&gt;欢迎来到我的博客！这是 Hugo + hugo-neso 主题的第一篇文章。&lt;/p&gt;</description>
+        </item>
+    </channel>
+</rss>

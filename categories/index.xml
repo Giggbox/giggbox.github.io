@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Categories on Giggbox personal website</title>
+        <link>https://giggbox.github.io/categories/</link>
+        <description>Recent content in Categories on Giggbox personal website</description>
+        <generator>Hugo</generator>
+        <language>zh-CN</language>
+        <lastBuildDate>Tue, 25 Aug 2026 21:25:43 +0800</lastBuildDate>
+        <atom:link href="https://giggbox.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+        <item>
+            <title>教程</title>
+            <link>https://giggbox.github.io/categories/%E6%95%99%E7%A8%8B/</link>
+            <pubDate>Tue, 25 Aug 2026 21:25:43 +0800</pubDate>
+            <guid>https://giggbox.github.io/categories/%E6%95%99%E7%A8%8B/</guid>
+            <description></description>
+        </item>
+    </channel>
+</rss>
